@@ -4,11 +4,9 @@ import { HeadsetIcon, PawPrint } from 'lucide-react'
 import { Button } from '../ui/button.tsx'
 
 const routes = [
-  /* eslint-disable sort-keys */
   { path: '/', label: 'Home' },
-  // { path: '/appointments', label: 'Appointments' },
+  { path: '/appointments', label: 'Appointments' },
   // { path: '/about', label: 'About' },
-  /* eslint-enable sort-keys */
 ]
 
 export function Header() {
