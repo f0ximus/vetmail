@@ -1,20 +1,14 @@
-import { createRootRoute, Link, Outlet } from '@tanstack/react-router'
+import { createRootRoute, Outlet } from '@tanstack/react-router'
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
+import {Header} from "@/components/molecules/header.tsx";
 
 const RootLayout = () => (
-    <>
-        <nav className="p-2 flex gap-2 justify-center">
-            <Link to="/" className="[&.active]:font-bold">
-                Home
-            </Link>{' '}
-            {/*<Link to="/about" className="[&.active]:font-bold">*/}
-            {/*    About*/}
-            {/*</Link>*/}
-        </nav>
-        <hr />
-        <Outlet />
-        <TanStackRouterDevtools />
-    </>
+    <div className="flex flex-col gap-4 h-full">
+        <Header />
+        <div className="border-stone-600 border-t mt-4 mb-2 w-1/3 mx-auto h-1"/>
+        <Outlet/>
+        <TanStackRouterDevtools/>
+    </div>
 )
 
-export const Route = createRootRoute({ component: RootLayout })
+export const Route = createRootRoute({component: RootLayout})
