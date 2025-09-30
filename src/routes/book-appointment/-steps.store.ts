@@ -1,8 +1,8 @@
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+// import { persist } from 'zustand/middleware'
 import type { AppointmentBaseData, AppointmentData, CatComplementaryData, DogComplementaryData } from './-steps.utils.ts'
 
-// eslint-disable-next-line no-magic-numbers
+ 
 type CurrentStep = 0 | 1 | 2
 
 export type BookAppointmentState = {
@@ -16,6 +16,7 @@ export type BookAppointmentState = {
   setDogComplementaryData: (data: DogComplementaryData) => void
   // Utilities
   resetForm: () => void
+  setDataFromXml: (data: AppointmentData) => void
 }
 
 const initialData = {
@@ -28,8 +29,8 @@ const initialData = {
 } as AppointmentData
 
 export const useBookAppointmentStore = create<BookAppointmentState>()(
-  persist(
-    // eslint-disable-next-line max-lines-per-function
+  // persist(
+     
     (set, get) => ({
       currentStep: 0,
       data: initialData,
@@ -45,7 +46,7 @@ export const useBookAppointmentStore = create<BookAppointmentState>()(
         })
       },
       setCatComplementaryData: catData => {
-        // eslint-disable-next-line max-nested-callbacks
+         
         set(state => ({
           data: {
             ...state.data,
@@ -58,7 +59,7 @@ export const useBookAppointmentStore = create<BookAppointmentState>()(
         set({ currentStep: step })
       },
       setDogComplementaryData: dogData => {
-        // eslint-disable-next-line max-nested-callbacks
+         
         set(state => ({
           data: {
             ...state.data,
@@ -67,8 +68,8 @@ export const useBookAppointmentStore = create<BookAppointmentState>()(
         }))
       },
     }),
-    {
-      name: 'book-appointment-storage',
-    },
-  ),
+    // {
+    //   name: 'book-appointment-storage',
+    // },
+  // ),
 )
