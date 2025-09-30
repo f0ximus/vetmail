@@ -1,7 +1,7 @@
 import { err, ok } from 'resultx'
 import { z } from 'zod/v4'
 import { documentFileSchema } from '@/components/molecules/form-file-upload.utils'
-import type { BookAppointmentState } from '@/routes/appointment/-steps.store'
+import type { BookAppointmentState } from '@/routes/book-appointment/-steps.store'
 import { ageSchema } from '@/utils/age.utils'
 import { breedSchema } from '@/utils/breed.utils'
 
@@ -48,7 +48,7 @@ export function hasAccess(toStep: BookAppointmentState['currentStep'], toVariant
   if (toStep === 0) return ok('Access to step 0 granted')
   if (variant !== toVariant) return err('Variant does not match')
   if (toStep === 1 && isBaseValid) return ok('Access to step 1 granted')
-   
+
   if (toStep === 2 && isBaseValid && isComplementaryValid) return ok('Access to step 2 granted')
   return err('Step does not exist')
 }

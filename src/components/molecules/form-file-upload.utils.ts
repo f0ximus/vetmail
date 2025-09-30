@@ -23,7 +23,7 @@ export function formatFileSize(bytes: number, addUnit = true): string {
   return formatValue(bytes / bytesInMb, 'MB')
 }
 
-const documentExtensions = ['pdf', 'doc', 'docx', 'txt']
+const documentExtensions = ['pdf', 'doc', 'docx', 'txt', 'xml']
 export const documentAccept = `.${documentExtensions.join(',.')}`
 
 // oxlint-disable-next-line max-lines-per-function

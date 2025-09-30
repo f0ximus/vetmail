@@ -10,10 +10,10 @@ function RouteComponent() {
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-                <BookAppointmentTypeCard title="CARE II - BEHAVIOUR" description="For cats and dogs" content="For all your behavioral questions" buttonLink="/book-appointment"/>
-                <BookAppointmentTypeCard title="CARE III - CONSULTATION" description="For cats and dogs" content="Can be a first consultation" buttonLink="/book-appointment"/>
-                <BookAppointmentTypeCard title="CARE IV - FOLLOW-UP" description="For cats and dogs" content="Follow-up after a first consultation" buttonLink="/book-appointment"/>
-                <BookAppointmentTypeCard title="CARE V - LIGHT CARES" description="For cats and dogs" content="Ideal if you need a specific care" buttonLink="/book-appointment"/>
+                <BookAppointmentTypeCard title="CARE II - BEHAVIOUR" description="For cats and dogs" content="For all your behavioral questions" buttonLink="/book-appointment/step-1"/>
+                <BookAppointmentTypeCard title="CARE III - CONSULTATION" description="For cats and dogs" content="Can be a first consultation" buttonLink="/book-appointment/step-1"/>
+                <BookAppointmentTypeCard title="CARE IV - FOLLOW-UP" description="For cats and dogs" content="Follow-up after a first consultation" buttonLink="/book-appointment/step-1"/>
+                <BookAppointmentTypeCard title="CARE V - LIGHT CARES" description="For cats and dogs" content="Ideal if you need a specific care" buttonLink="/book-appointment/step-1"/>
             </div>
 
             <div className="mt-16 text-center text-gray-500">

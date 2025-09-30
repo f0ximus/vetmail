@@ -67,6 +67,9 @@ export const useBookAppointmentStore = create<BookAppointmentState>()(
           },
         }))
       },
+      setDataFromXml: (data: AppointmentData) => {
+        set({ data });
+      },
     }),
     // {
     //   name: 'book-appointment-storage',

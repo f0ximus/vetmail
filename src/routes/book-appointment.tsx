@@ -6,7 +6,7 @@ import { bookingSteps } from '@/routes/book-appointment/-steps.const'
 import { useBookAppointmentStore } from '@/routes/book-appointment/-steps.store'
 
 function RouteComponent() {
-  const { currentStep, data } = useBookAppointmentStore()
+  const { currentStep, data } = useBookAppointmentStore();
 
   return (
     <div className="flex flex-col gap-4">
@@ -28,9 +28,10 @@ function RouteComponent() {
       </div>
       <SourceCode className="mt-4" code={data} />
     </div>
-  )
+  );
 }
 
 export const Route = createFileRoute('/book-appointment')({
   component: RouteComponent,
-})
+});
+

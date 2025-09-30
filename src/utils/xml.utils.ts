@@ -28,3 +28,31 @@ export function exportXml(data: AppointmentData) {
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
 }
+
+export function parseXmlToObject(xmlString: string): any {
+    const parser = new DOMParser();
+    const xmlDoc = parser.parseFromString(xmlString, "application/xml");
+
+    const xmlToObject = (node: Element): any => {
+        const obj: any = {};
+        node.childNodes.forEach(child => {
+            if (child.nodeType === 1) { // Element node
+                const childElement = child as Element;
+                const childObject = xmlToObject(childElement);
+                if (obj[childElement.tagName]) {
+                    if (!Array.isArray(obj[childElement.tagName])) {
+                        obj[childElement.tagName] = [obj[childElement.tagName]];
+                    }
+                    obj[childElement.tagName].push(childObject);
+                } else {
+                    obj[childElement.tagName] = childObject;
+                }
+            } else if (child.nodeType === 3 && child.nodeValue?.trim()) { // Text node
+                obj["#text"] = child.nodeValue.trim();
+            }
+        });
+        return Object.keys(obj).length === 1 && obj["#text"] ? obj["#text"] : obj;
+    };
+
+    return xmlToObject(xmlDoc.documentElement);
+}
