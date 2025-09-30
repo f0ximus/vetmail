@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as ImportAppointmentRouteImport } from './routes/import-appointment'
 import { Route as BookAppointmentRouteImport } from './routes/book-appointment'
 import { Route as AppointmentsRouteImport } from './routes/appointments'
 import { Route as AboutRouteImport } from './routes/about'
@@ -19,6 +20,11 @@ import { Route as StatusStatusTypeRouteImport } from './routes/status.$status.$t
 import { Route as BookAppointmentDogStep2RouteImport } from './routes/book-appointment/dog/step-2'
 import { Route as BookAppointmentCatStep2RouteImport } from './routes/book-appointment/cat/step-2'
 
+const ImportAppointmentRoute = ImportAppointmentRouteImport.update({
+  id: '/import-appointment',
+  path: '/import-appointment',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BookAppointmentRoute = BookAppointmentRouteImport.update({
   id: '/book-appointment',
   path: '/book-appointment',
@@ -70,6 +76,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/appointments': typeof AppointmentsRoute
   '/book-appointment': typeof BookAppointmentRouteWithChildren
+  '/import-appointment': typeof ImportAppointmentRoute
   '/book-appointment/step-1': typeof BookAppointmentStep1Route
   '/book-appointment/step-3': typeof BookAppointmentStep3Route
   '/book-appointment/cat/step-2': typeof BookAppointmentCatStep2Route
@@ -81,6 +88,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/appointments': typeof AppointmentsRoute
   '/book-appointment': typeof BookAppointmentRouteWithChildren
+  '/import-appointment': typeof ImportAppointmentRoute
   '/book-appointment/step-1': typeof BookAppointmentStep1Route
   '/book-appointment/step-3': typeof BookAppointmentStep3Route
   '/book-appointment/cat/step-2': typeof BookAppointmentCatStep2Route
@@ -93,6 +101,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/appointments': typeof AppointmentsRoute
   '/book-appointment': typeof BookAppointmentRouteWithChildren
+  '/import-appointment': typeof ImportAppointmentRoute
   '/book-appointment/step-1': typeof BookAppointmentStep1Route
   '/book-appointment/step-3': typeof BookAppointmentStep3Route
   '/book-appointment/cat/step-2': typeof BookAppointmentCatStep2Route
@@ -106,6 +115,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/appointments'
     | '/book-appointment'
+    | '/import-appointment'
     | '/book-appointment/step-1'
     | '/book-appointment/step-3'
     | '/book-appointment/cat/step-2'
@@ -117,6 +127,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/appointments'
     | '/book-appointment'
+    | '/import-appointment'
     | '/book-appointment/step-1'
     | '/book-appointment/step-3'
     | '/book-appointment/cat/step-2'
@@ -128,6 +139,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/appointments'
     | '/book-appointment'
+    | '/import-appointment'
     | '/book-appointment/step-1'
     | '/book-appointment/step-3'
     | '/book-appointment/cat/step-2'
@@ -140,11 +152,19 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AppointmentsRoute: typeof AppointmentsRoute
   BookAppointmentRoute: typeof BookAppointmentRouteWithChildren
+  ImportAppointmentRoute: typeof ImportAppointmentRoute
   StatusStatusTypeRoute: typeof StatusStatusTypeRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/import-appointment': {
+      id: '/import-appointment'
+      path: '/import-appointment'
+      fullPath: '/import-appointment'
+      preLoaderRoute: typeof ImportAppointmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/book-appointment': {
       id: '/book-appointment'
       path: '/book-appointment'
@@ -234,6 +254,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AppointmentsRoute: AppointmentsRoute,
   BookAppointmentRoute: BookAppointmentRouteWithChildren,
+  ImportAppointmentRoute: ImportAppointmentRoute,
   StatusStatusTypeRoute: StatusStatusTypeRoute,
 }
 export const routeTree = rootRouteImport

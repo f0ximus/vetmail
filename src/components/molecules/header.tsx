@@ -6,6 +6,7 @@ import { Button } from '../ui/button.tsx'
 const routes = [
   { path: '/', label: 'Home' },
   { path: '/appointments', label: 'Appointments' },
+  { path: '/import-appointment', label: 'Import' },
   // { path: '/about', label: 'About' },
 ]
 
