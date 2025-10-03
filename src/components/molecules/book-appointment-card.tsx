@@ -34,7 +34,7 @@ export function BookAppointmentCard() {
         </div>
       </CardContent>
       <CardFooter className="flex justify-center pb-6 pt-2">
-        <Link to="/book-appointment/step-1">
+        <Link to="/appointments">
           <Button variant="default" testId="book-now">
             Book Now
           </Button>

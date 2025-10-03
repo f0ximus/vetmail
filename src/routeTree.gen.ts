@@ -9,9 +9,32 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as ImportAppointmentRouteImport } from './routes/import-appointment'
+import { Route as BookAppointmentRouteImport } from './routes/book-appointment'
+import { Route as AppointmentsRouteImport } from './routes/appointments'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BookAppointmentStep3RouteImport } from './routes/book-appointment/step-3'
+import { Route as BookAppointmentStep1RouteImport } from './routes/book-appointment/step-1'
+import { Route as StatusStatusTypeRouteImport } from './routes/status.$status.$type'
+import { Route as BookAppointmentDogStep2RouteImport } from './routes/book-appointment/dog/step-2'
+import { Route as BookAppointmentCatStep2RouteImport } from './routes/book-appointment/cat/step-2'
 
+const ImportAppointmentRoute = ImportAppointmentRouteImport.update({
+  id: '/import-appointment',
+  path: '/import-appointment',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookAppointmentRoute = BookAppointmentRouteImport.update({
+  id: '/book-appointment',
+  path: '/book-appointment',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppointmentsRoute = AppointmentsRouteImport.update({
+  id: '/appointments',
+  path: '/appointments',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
@@ -22,35 +45,140 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BookAppointmentStep3Route = BookAppointmentStep3RouteImport.update({
+  id: '/step-3',
+  path: '/step-3',
+  getParentRoute: () => BookAppointmentRoute,
+} as any)
+const BookAppointmentStep1Route = BookAppointmentStep1RouteImport.update({
+  id: '/step-1',
+  path: '/step-1',
+  getParentRoute: () => BookAppointmentRoute,
+} as any)
+const StatusStatusTypeRoute = StatusStatusTypeRouteImport.update({
+  id: '/status/$status/$type',
+  path: '/status/$status/$type',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookAppointmentDogStep2Route = BookAppointmentDogStep2RouteImport.update({
+  id: '/dog/step-2',
+  path: '/dog/step-2',
+  getParentRoute: () => BookAppointmentRoute,
+} as any)
+const BookAppointmentCatStep2Route = BookAppointmentCatStep2RouteImport.update({
+  id: '/cat/step-2',
+  path: '/cat/step-2',
+  getParentRoute: () => BookAppointmentRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/appointments': typeof AppointmentsRoute
+  '/book-appointment': typeof BookAppointmentRouteWithChildren
+  '/import-appointment': typeof ImportAppointmentRoute
+  '/book-appointment/step-1': typeof BookAppointmentStep1Route
+  '/book-appointment/step-3': typeof BookAppointmentStep3Route
+  '/book-appointment/cat/step-2': typeof BookAppointmentCatStep2Route
+  '/book-appointment/dog/step-2': typeof BookAppointmentDogStep2Route
+  '/status/$status/$type': typeof StatusStatusTypeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/appointments': typeof AppointmentsRoute
+  '/book-appointment': typeof BookAppointmentRouteWithChildren
+  '/import-appointment': typeof ImportAppointmentRoute
+  '/book-appointment/step-1': typeof BookAppointmentStep1Route
+  '/book-appointment/step-3': typeof BookAppointmentStep3Route
+  '/book-appointment/cat/step-2': typeof BookAppointmentCatStep2Route
+  '/book-appointment/dog/step-2': typeof BookAppointmentDogStep2Route
+  '/status/$status/$type': typeof StatusStatusTypeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/appointments': typeof AppointmentsRoute
+  '/book-appointment': typeof BookAppointmentRouteWithChildren
+  '/import-appointment': typeof ImportAppointmentRoute
+  '/book-appointment/step-1': typeof BookAppointmentStep1Route
+  '/book-appointment/step-3': typeof BookAppointmentStep3Route
+  '/book-appointment/cat/step-2': typeof BookAppointmentCatStep2Route
+  '/book-appointment/dog/step-2': typeof BookAppointmentDogStep2Route
+  '/status/$status/$type': typeof StatusStatusTypeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/appointments'
+    | '/book-appointment'
+    | '/import-appointment'
+    | '/book-appointment/step-1'
+    | '/book-appointment/step-3'
+    | '/book-appointment/cat/step-2'
+    | '/book-appointment/dog/step-2'
+    | '/status/$status/$type'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about'
-  id: '__root__' | '/' | '/about'
+  to:
+    | '/'
+    | '/about'
+    | '/appointments'
+    | '/book-appointment'
+    | '/import-appointment'
+    | '/book-appointment/step-1'
+    | '/book-appointment/step-3'
+    | '/book-appointment/cat/step-2'
+    | '/book-appointment/dog/step-2'
+    | '/status/$status/$type'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/appointments'
+    | '/book-appointment'
+    | '/import-appointment'
+    | '/book-appointment/step-1'
+    | '/book-appointment/step-3'
+    | '/book-appointment/cat/step-2'
+    | '/book-appointment/dog/step-2'
+    | '/status/$status/$type'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AppointmentsRoute: typeof AppointmentsRoute
+  BookAppointmentRoute: typeof BookAppointmentRouteWithChildren
+  ImportAppointmentRoute: typeof ImportAppointmentRoute
+  StatusStatusTypeRoute: typeof StatusStatusTypeRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/import-appointment': {
+      id: '/import-appointment'
+      path: '/import-appointment'
+      fullPath: '/import-appointment'
+      preLoaderRoute: typeof ImportAppointmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/book-appointment': {
+      id: '/book-appointment'
+      path: '/book-appointment'
+      fullPath: '/book-appointment'
+      preLoaderRoute: typeof BookAppointmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/appointments': {
+      id: '/appointments'
+      path: '/appointments'
+      fullPath: '/appointments'
+      preLoaderRoute: typeof AppointmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -65,12 +193,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/book-appointment/step-3': {
+      id: '/book-appointment/step-3'
+      path: '/step-3'
+      fullPath: '/book-appointment/step-3'
+      preLoaderRoute: typeof BookAppointmentStep3RouteImport
+      parentRoute: typeof BookAppointmentRoute
+    }
+    '/book-appointment/step-1': {
+      id: '/book-appointment/step-1'
+      path: '/step-1'
+      fullPath: '/book-appointment/step-1'
+      preLoaderRoute: typeof BookAppointmentStep1RouteImport
+      parentRoute: typeof BookAppointmentRoute
+    }
+    '/status/$status/$type': {
+      id: '/status/$status/$type'
+      path: '/status/$status/$type'
+      fullPath: '/status/$status/$type'
+      preLoaderRoute: typeof StatusStatusTypeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/book-appointment/dog/step-2': {
+      id: '/book-appointment/dog/step-2'
+      path: '/dog/step-2'
+      fullPath: '/book-appointment/dog/step-2'
+      preLoaderRoute: typeof BookAppointmentDogStep2RouteImport
+      parentRoute: typeof BookAppointmentRoute
+    }
+    '/book-appointment/cat/step-2': {
+      id: '/book-appointment/cat/step-2'
+      path: '/cat/step-2'
+      fullPath: '/book-appointment/cat/step-2'
+      preLoaderRoute: typeof BookAppointmentCatStep2RouteImport
+      parentRoute: typeof BookAppointmentRoute
+    }
   }
 }
+
+interface BookAppointmentRouteChildren {
+  BookAppointmentStep1Route: typeof BookAppointmentStep1Route
+  BookAppointmentStep3Route: typeof BookAppointmentStep3Route
+  BookAppointmentCatStep2Route: typeof BookAppointmentCatStep2Route
+  BookAppointmentDogStep2Route: typeof BookAppointmentDogStep2Route
+}
+
+const BookAppointmentRouteChildren: BookAppointmentRouteChildren = {
+  BookAppointmentStep1Route: BookAppointmentStep1Route,
+  BookAppointmentStep3Route: BookAppointmentStep3Route,
+  BookAppointmentCatStep2Route: BookAppointmentCatStep2Route,
+  BookAppointmentDogStep2Route: BookAppointmentDogStep2Route,
+}
+
+const BookAppointmentRouteWithChildren = BookAppointmentRoute._addFileChildren(
+  BookAppointmentRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AppointmentsRoute: AppointmentsRoute,
+  BookAppointmentRoute: BookAppointmentRouteWithChildren,
+  ImportAppointmentRoute: ImportAppointmentRoute,
+  StatusStatusTypeRoute: StatusStatusTypeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
