@@ -10,7 +10,7 @@ import {Card, CardContent, CardFooter} from "@/components/ui/card.tsx";
 import { parseXmlToObject } from '@/utils/xml.utils';
 import { useBookAppointmentStore } from '@/routes/book-appointment/-steps.store';
 
-function DataImportForm() {
+function FormImportAppointment() {
     const navigate = useNavigate()
 
     const form = useForm<CatComplementaryData>({
@@ -97,6 +97,6 @@ function DataImportForm() {
 }
 
 export const Route = createFileRoute('/import-appointment')({
-    component: DataImportForm,
+    component: FormImportAppointment,
 })
 
