@@ -39,6 +39,7 @@ function DataImportForm() {
 
     const onSubmit = async () => {
         console.log('Form submitted');
+        await handleXmlUpload(form.getValues("file") as unknown as File);
         await navigate({ to: '/book-appointment/step-1' })
     };
 
@@ -60,22 +61,24 @@ function DataImportForm() {
                                     <FormFileUpload
                                         accept={documentAccept}
                                         name="file"
-                                        testId="file"
+                                        testId="file-upload-xml"
                                         isRequired={false}
                                         form={form}
                                         label="Upload your XML vet file"
                                         schema={documentFileSchema}
-                                        onFileUploadComplete={handleXmlUpload}
                                     />
 
-                                    {/*<input*/}
-                                    {/*    type="file"*/}
-                                    {/*    accept=".xml"*/}
-                                    {/*    onChange={handleXmlUpload}*/}
-                                    {/*    className="mt-4"*/}
-                                    {/*    data-testid="xml-upload"*/}
-                                    {/*/>*/}
-                                    <Button testId="submit" type="submit" data-testid="next" onClick={() => onSubmit()}>
+                                    <FormFileUpload
+                                        accept={documentAccept}
+                                        name="privateKey"
+                                        testId="file-upload-privatekey"
+                                        isRequired={false}
+                                        form={form}
+                                        label="Upload your private key"
+                                        schema={documentFileSchema}
+                                    />
+
+                                    <Button testId="submit" type="submit" data-testid="next" onClick={onSubmit}>
                                         Continue
                                     </Button>
                                 </div>
