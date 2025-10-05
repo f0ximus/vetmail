@@ -7,8 +7,11 @@ import {Button} from "@/components/ui/button.tsx";
 import {useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {Card, CardContent, CardFooter} from "@/components/ui/card.tsx";
-import {exportXml} from '@/utils/xml.utils';
+import {jsonToXml} from '@/utils/xml.utils';
 import { useBookAppointmentStore } from '@/routes/book-appointment/-steps.store';
+import {importPublicKeySpkiPem} from "@/utils/crypto-utils.ts";
+import {sealForRecipient} from "@/utils/crypto-hybrid.utils.ts";
+import {downloadDataAsFile} from "@/utils/file.utils.ts";
 
 function FormExportAppointment() {
     const { data } = useBookAppointmentStore();
@@ -18,7 +21,28 @@ function FormExportAppointment() {
     })
 
     const onSubmit = async () => {
-        exportXml(data)
+        const publicKeyFile = form.getValues("publicKey") as unknown as File;
+        const recipientPubPem = await (publicKeyFile ? publicKeyFile.text() : Promise.resolve(''));
+        let xmlData = "";
+        let fileName = "appointment.xml";
+        console.log({data});
+
+        try {
+            if (!recipientPubPem.trim()) {
+                console.warn("Invalid recipient's PUBLIC key (PEM), exporting unencrypted");
+                xmlData = jsonToXml(data);
+            }else{
+                console.log("Encrypting data using pub PEM: ", recipientPubPem);
+                const pubKey = await importPublicKeySpkiPem(recipientPubPem);
+                const envelope = await sealForRecipient(data, pubKey);
+                xmlData = jsonToXml(envelope);
+                fileName = "appointment.enc.xml";
+            }
+        } catch (e) {
+            console.error(e);
+            alert("Encryption failed: " + (e as Error).message);
+        }
+        downloadDataAsFile(xmlData, fileName, "application/xml");
     };
 
     return (

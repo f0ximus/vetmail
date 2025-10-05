@@ -7,7 +7,7 @@ import {Button} from "@/components/ui/button.tsx";
 import {useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {Card, CardContent, CardFooter} from "@/components/ui/card.tsx";
-import { parseXmlToObject } from '@/utils/xml.utils';
+import { xmlToJson } from '@/utils/xml.utils';
 import { useBookAppointmentStore } from '@/routes/book-appointment/-steps.store';
 
 function FormImportAppointment() {
@@ -26,7 +26,7 @@ function FormImportAppointment() {
         reader.onload = () => {
             try {
                 const xmlContent = reader.result as string;
-                const parsedData = parseXmlToObject(xmlContent);
+                const parsedData = xmlToJson(xmlContent);
                 setDataFromXml(parsedData);
             } catch (error) {
                 console.error('Failed to parse XML:', error);
