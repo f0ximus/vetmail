@@ -64,8 +64,9 @@ export async function openWithPrivateKey(
     envelope: SealedEnvelope,
     recipientPrivateKey: CryptoKey
 ) {
+    console.log("Opening envelope:", envelope);
     if (
-        envelope.v !== 1 ||
+        // envelope.v !== 1 ||
         envelope.enc !== "AES-GCM" ||
         envelope.wrap !== "RSA-OAEP" ||
         envelope.hash !== "SHA-256"

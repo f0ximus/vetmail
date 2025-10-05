@@ -2,13 +2,19 @@ import {createFileRoute, useNavigate} from '@tanstack/react-router'
 import {FormFileUpload} from "@/components/molecules/form-file-upload.tsx";
 import {Form} from "@/components/ui/form.tsx";
 import {documentAccept, documentFileSchema} from "@/components/molecules/form-file-upload.utils.ts";
-import {type CatComplementaryData, catComplementaryDataSchema} from "@/routes/book-appointment/-steps.utils.ts";
+import {
+    AppointmentData,
+    type CatComplementaryData,
+    catComplementaryDataSchema
+} from "@/routes/book-appointment/-steps.utils.ts";
 import {Button} from "@/components/ui/button.tsx";
 import {useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {Card, CardContent, CardFooter} from "@/components/ui/card.tsx";
-import { xmlToJson } from '@/utils/xml.utils';
+import {xmlToJson} from '@/utils/xml.utils';
 import { useBookAppointmentStore } from '@/routes/book-appointment/-steps.store';
+import {importPrivateKeyPkcs8Pem} from "@/utils/crypto-utils.ts";
+import {openWithPrivateKey, SealedEnvelope} from "@/utils/crypto-hybrid.utils.ts";
 
 function FormImportAppointment() {
     const navigate = useNavigate()
@@ -18,28 +24,36 @@ function FormImportAppointment() {
         resolver: zodResolver(catComplementaryDataSchema),
     })
 
-    const { setDataFromXml } = useBookAppointmentStore();
-
-    const handleXmlUpload = async (file: File) => {
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-            try {
-                const xmlContent = reader.result as string;
-                const parsedData = xmlToJson(xmlContent);
-                setDataFromXml(parsedData);
-            } catch (error) {
-                console.error('Failed to parse XML:', error);
-                alert('Invalid XML file.');
-            }
-        };
-        console.log('Reading file:', file);
-        reader.readAsText(file);
-    };
+    const { setDataFromJson } = useBookAppointmentStore();
 
     const onSubmit = async () => {
         console.log('Form submitted');
-        await handleXmlUpload(form.getValues("file") as unknown as File);
+        const payloadFile = form.getValues("payloadfile") as unknown as File;
+        const payloadAsXml = await (payloadFile ? payloadFile.text() : Promise.resolve(''));
+        const payloadAsJson = xmlToJson(payloadAsXml);
+        let appointmentData: AppointmentData = {} as AppointmentData;
+
+        const privateKeyFile = form.getValues("privateKey") as unknown as File;
+        const privateKeyPem = await (privateKeyFile ? privateKeyFile.text() : Promise.resolve(''));
+
+        try {
+            if (!privateKeyPem.trim()) {
+                console.warn("Invalid PRIVATE key (PEM), importing unencrypted");
+                console.log("JSON payload (Cleartext):\n" + JSON.stringify(payloadAsJson, null, 2));
+                appointmentData = payloadAsJson as AppointmentData;
+            }else{
+                console.log("Decrypting data using private PEM: ", privateKeyPem);
+                const envelope = payloadAsJson as SealedEnvelope;
+                const privKey = await importPrivateKeyPkcs8Pem(privateKeyPem);
+                const decryptedPayloadAsJson = await openWithPrivateKey(envelope, privKey);
+                console.log("JSON payload (Decrypted):\n" + JSON.stringify(decryptedPayloadAsJson, null, 2));
+                appointmentData = decryptedPayloadAsJson as AppointmentData;
+            }
+        } catch (e) {
+            console.error(e);
+            alert("Decryption failed: " + (e as Error).message);
+        }
+        setDataFromJson(appointmentData);
         await navigate({ to: '/book-appointment/step-1' })
     };
 
@@ -60,7 +74,7 @@ function FormImportAppointment() {
 
                                     <FormFileUpload
                                         accept={documentAccept}
-                                        name="file"
+                                        name="payloadfile"
                                         testId="file-upload-xml"
                                         isRequired={false}
                                         form={form}
@@ -79,7 +93,7 @@ function FormImportAppointment() {
                                     />
 
                                     <Button testId="submit" type="submit" data-testid="next" onClick={onSubmit}>
-                                        Continue
+                                        Import
                                     </Button>
                                 </div>
                             </form>

@@ -22,12 +22,12 @@ export function xmlToJson(xmlString: string): any {
     const parser = new DOMParser();
     const xmlDoc = parser.parseFromString(xmlString, "application/xml");
 
-    const xmlToObject = (node: Element): any => {
+    const xmlToJsonRecursive = (node: Element): any => {
         const obj: any = {};
         node.childNodes.forEach(child => {
             if (child.nodeType === 1) { // Element node
                 const childElement = child as Element;
-                const childObject = xmlToObject(childElement);
+                const childObject = xmlToJsonRecursive(childElement);
                 if (obj[childElement.tagName]) {
                     if (!Array.isArray(obj[childElement.tagName])) {
                         obj[childElement.tagName] = [obj[childElement.tagName]];
@@ -43,5 +43,5 @@ export function xmlToJson(xmlString: string): any {
         return Object.keys(obj).length === 1 && obj["#text"] ? obj["#text"] : obj;
     };
 
-    return xmlToObject(xmlDoc.documentElement);
+    return xmlToJsonRecursive(xmlDoc.documentElement);
 }
