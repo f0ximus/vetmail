@@ -8,6 +8,7 @@ const routes = [
   { path: '/appointments', label: 'Appointments' },
   { path: '/export-appointment', label: 'Export' },
   { path: '/import-appointment', label: 'Import' },
+  { path: '/keys', label: 'Keys' },
   // { path: '/about', label: 'About' },
 ]
 
