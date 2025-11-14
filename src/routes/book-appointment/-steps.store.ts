@@ -2,7 +2,7 @@ import { create } from 'zustand'
 // import { persist } from 'zustand/middleware'
 import type { AppointmentBaseData, AppointmentData, CatComplementaryData, DogComplementaryData } from './-steps.utils.ts'
 
- 
+
 type CurrentStep = 0 | 1 | 2
 
 export type BookAppointmentState = {
@@ -16,7 +16,7 @@ export type BookAppointmentState = {
   setDogComplementaryData: (data: DogComplementaryData) => void
   // Utilities
   resetForm: () => void
-  setDataFromXml: (data: AppointmentData) => void
+  setDataFromJson: (data: AppointmentData) => void
 }
 
 const initialData = {
@@ -30,7 +30,7 @@ const initialData = {
 
 export const useBookAppointmentStore = create<BookAppointmentState>()(
   // persist(
-     
+
     (set, get) => ({
       currentStep: 0,
       data: initialData,
@@ -46,7 +46,7 @@ export const useBookAppointmentStore = create<BookAppointmentState>()(
         })
       },
       setCatComplementaryData: catData => {
-         
+
         set(state => ({
           data: {
             ...state.data,
@@ -59,7 +59,7 @@ export const useBookAppointmentStore = create<BookAppointmentState>()(
         set({ currentStep: step })
       },
       setDogComplementaryData: dogData => {
-         
+
         set(state => ({
           data: {
             ...state.data,
@@ -67,7 +67,7 @@ export const useBookAppointmentStore = create<BookAppointmentState>()(
           },
         }))
       },
-      setDataFromXml: (data: AppointmentData) => {
+      setDataFromJson: (data: AppointmentData) => {
         set({ data });
       },
     }),

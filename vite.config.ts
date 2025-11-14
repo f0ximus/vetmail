@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { tanstackRouter } from '@tanstack/router-plugin/vite'
 import path from 'node:path'
+import basicSsl from '@vitejs/plugin-basic-ssl'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -22,7 +23,15 @@ export default defineConfig({
         target: 'react' }
       ),
         react(),
-        tailwindcss()
+        tailwindcss(),
+        basicSsl({
+            /** name of certification */
+            name: 'localhost',
+            /** custom trust domains */
+            domains: ['localhost'],
+            /** custom certification directory */
+            certDir: '/Users/.../.devServer/cert',
+        }),
     ],
     resolve: {
         alias: {

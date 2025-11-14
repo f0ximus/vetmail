@@ -2,15 +2,21 @@ import {createFileRoute, useNavigate} from '@tanstack/react-router'
 import {FormFileUpload} from "@/components/molecules/form-file-upload.tsx";
 import {Form} from "@/components/ui/form.tsx";
 import {documentAccept, documentFileSchema} from "@/components/molecules/form-file-upload.utils.ts";
-import {type CatComplementaryData, catComplementaryDataSchema} from "@/routes/book-appointment/-steps.utils.ts";
+import {
+    AppointmentData,
+    type CatComplementaryData,
+    catComplementaryDataSchema
+} from "@/routes/book-appointment/-steps.utils.ts";
 import {Button} from "@/components/ui/button.tsx";
 import {useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {Card, CardContent, CardFooter} from "@/components/ui/card.tsx";
-import { parseXmlToObject } from '@/utils/xml.utils';
+import {xmlToJson} from '@/utils/xml.utils';
 import { useBookAppointmentStore } from '@/routes/book-appointment/-steps.store';
+import {importPrivateKeyPkcs8Pem} from "@/utils/crypto-utils.ts";
+import {openWithPrivateKey, SealedEnvelope} from "@/utils/crypto-hybrid.utils.ts";
 
-function DataImportForm() {
+function FormImportAppointment() {
     const navigate = useNavigate()
 
     const form = useForm<CatComplementaryData>({
@@ -18,27 +24,36 @@ function DataImportForm() {
         resolver: zodResolver(catComplementaryDataSchema),
     })
 
-    const { setDataFromXml } = useBookAppointmentStore();
-
-    const handleXmlUpload = async (file: File) => {
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-            try {
-                const xmlContent = reader.result as string;
-                const parsedData = parseXmlToObject(xmlContent);
-                setDataFromXml(parsedData);
-            } catch (error) {
-                console.error('Failed to parse XML:', error);
-                alert('Invalid XML file.');
-            }
-        };
-        console.log('Reading file:', file);
-        reader.readAsText(file);
-    };
+    const { setDataFromJson } = useBookAppointmentStore();
 
     const onSubmit = async () => {
         console.log('Form submitted');
+        const payloadFile = form.getValues("payloadfile") as unknown as File;
+        const payloadAsXml = await (payloadFile ? payloadFile.text() : Promise.resolve(''));
+        const payloadAsJson = xmlToJson(payloadAsXml);
+        let appointmentData: AppointmentData = {} as AppointmentData;
+
+        const privateKeyFile = form.getValues("privateKey") as unknown as File;
+        const privateKeyPem = await (privateKeyFile ? privateKeyFile.text() : Promise.resolve(''));
+
+        try {
+            if (!privateKeyPem.trim()) {
+                console.warn("Invalid PRIVATE key (PEM), importing unencrypted");
+                console.log("JSON payload (Cleartext):\n" + JSON.stringify(payloadAsJson, null, 2));
+                appointmentData = payloadAsJson as AppointmentData;
+            }else{
+                console.log("Decrypting data using private PEM: ", privateKeyPem);
+                const envelope = payloadAsJson as SealedEnvelope;
+                const privKey = await importPrivateKeyPkcs8Pem(privateKeyPem);
+                const decryptedPayloadAsJson = await openWithPrivateKey(envelope, privKey);
+                console.log("JSON payload (Decrypted):\n" + JSON.stringify(decryptedPayloadAsJson, null, 2));
+                appointmentData = decryptedPayloadAsJson as AppointmentData;
+            }
+        } catch (e) {
+            console.error(e);
+            alert("Decryption failed: " + (e as Error).message);
+        }
+        setDataFromJson(appointmentData);
         await navigate({ to: '/book-appointment/step-1' })
     };
 
@@ -59,24 +74,26 @@ function DataImportForm() {
 
                                     <FormFileUpload
                                         accept={documentAccept}
-                                        name="file"
-                                        testId="file"
+                                        name="payloadfile"
+                                        testId="file-upload-xml"
                                         isRequired={false}
                                         form={form}
                                         label="Upload your XML vet file"
                                         schema={documentFileSchema}
-                                        onFileUploadComplete={handleXmlUpload}
                                     />
 
-                                    {/*<input*/}
-                                    {/*    type="file"*/}
-                                    {/*    accept=".xml"*/}
-                                    {/*    onChange={handleXmlUpload}*/}
-                                    {/*    className="mt-4"*/}
-                                    {/*    data-testid="xml-upload"*/}
-                                    {/*/>*/}
-                                    <Button testId="submit" type="submit" data-testid="next" onClick={() => onSubmit()}>
-                                        Continue
+                                    <FormFileUpload
+                                        accept={documentAccept}
+                                        name="privateKey"
+                                        testId="file-upload-privatekey"
+                                        isRequired={false}
+                                        form={form}
+                                        label="Upload your private key"
+                                        schema={documentFileSchema}
+                                    />
+
+                                    <Button testId="submit" type="submit" data-testid="next" onClick={onSubmit}>
+                                        Import
                                     </Button>
                                 </div>
                             </form>
@@ -94,6 +111,6 @@ function DataImportForm() {
 }
 
 export const Route = createFileRoute('/import-appointment')({
-    component: DataImportForm,
+    component: FormImportAppointment,
 })
 

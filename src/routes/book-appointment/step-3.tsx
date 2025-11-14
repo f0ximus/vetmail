@@ -5,7 +5,6 @@ import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { useBookAppointmentStore } from '@/routes/book-appointment/-steps.store'
 import { hasAccess } from './-steps.utils.ts'
-import {exportXml} from "@/utils/xml.utils.ts";
 
 function SummaryPage() {
   const navigate = useNavigate()
@@ -50,9 +49,6 @@ function SummaryPage() {
         </Link>
         <Button testId="book" type="button" onClick={onBook}>
           Book that appointment <Calendar1Icon />
-        </Button>
-        <Button testId="button-export-xml" className="" onClick={() => exportXml(data)}>
-          Export data as XML
         </Button>
       </div>
     </div>
